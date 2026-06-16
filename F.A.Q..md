@@ -81,6 +81,9 @@ The status LED blinks while searching and stops blinking once a fix is acquired.
 ### Will the GPS work at high altitude?
 Yes. The firmware automatically puts the GPS into **high altitude balloon mode** at startup, so it keeps reporting above the standard ~18 km civilian limit, up to roughly **80 km**.
 
+<img width="383" height="207" alt="TA2MUN-8-balloon_100000_feet" src="https://github.com/user-attachments/assets/446f5f51-19dd-4e0b-a3a8-8ba5b614ab7d" />
+
+
 ---
 
 ## Flight Features
