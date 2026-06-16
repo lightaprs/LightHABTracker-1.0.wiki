@@ -15,7 +15,7 @@ The board provides **two independent pyro channels**, each switched by an onboar
 | **Pyro 1** | Also used as the default **cutdown** output. |
 | **Pyro 2** | General-purpose pyro / switching output. |
 
-- Each MOSFET supports **up to 3 A maximum**. Do not exceed this — size your load (e.g. nichrome wire length/gauge) so the current stays within limits.
+- Each MOSFET supports **up to 5A maximum**. Do not exceed this — size your load (e.g. nichrome wire length/gauge) so the current stays within limits.
 - When a channel is fired, its output is driven on; when idle, it is off.
 - The load is powered from the tracker's input supply, so make sure your battery / power source can deliver the current your load needs without dropping below the tracker's minimum operating voltage.
 
@@ -77,7 +77,7 @@ CutDownConfig cutDownConfig = {
 
 - ⚠️ **The pyro outputs can fire at any time when enabled.** Keep cutdown **disabled** while wiring, configuring, and bench-testing, and only enable it once everything is verified.
 - ⚠️ **Never look into or stand over a connected cutdown device while testing.** Treat a connected nichrome/pyro load as live.
-- ⚠️ **Respect the 3 A MOSFET limit.** An over-current load can damage the board or cause unexpected heating.
+- ⚠️ **Respect the 5A MOSFET limit.** An over-current load can damage the board or cause unexpected heating.
 - ⚠️ **Test the secret command on the bench first**, with no live cutdown load attached, to confirm it triggers reliably before flight.
 - ⚖️ **Releasing a payload from a balloon may be regulated** in your country (airspace, dropped objects, pyrotechnics). Make sure cutdown use complies with your local rules and your flight authorization.
 
