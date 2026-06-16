@@ -71,9 +71,18 @@ Yes. Set your **callsign** and **SSID** in both `afskConfig` (VHF) and `loraConf
 
 ## GPS
 
+### Which GPS module does it use?
+LightHABTracker uses the **[Quectel L96](https://www.quectel.com/product/gnss-l96/)**, a multi-GNSS receiver with an **embedded patch antenna** — so you do **not** need to attach a separate GPS antenna (only the two radio antennas). Highlights relevant to HAB flights:
+
+- **Multi-constellation:** GPS, GLONASS, BeiDou, Galileo and QZSS, receiving up to three systems concurrently for faster fixes and better coverage.
+- **High sensitivity:** −165 dBm tracking / −148 dBm acquisition.
+- **Built-in LNA:** an integrated low-noise amplifier boosts weak satellite signals for faster acquisition and a quicker first fix, even with the small embedded antenna.
+- **Balloon mode:** supports altitudes up to **80 km** (enabled automatically by the firmware — see below).
+- **Wide temperature range:** −40 °C to +85 °C, suited to the cold of the stratosphere.
+
 ### Why isn't my tracker getting a GPS fix?
 - Make sure it has a clear view of the sky (a cold start outdoors can take several minutes).
-- Check the antenna and wiring.
+- The GPS antenna is built into the board, so keep that side facing the sky with nothing metallic on top of it.
 - Indoors or under cover, GPS will usually not lock.
 
 The status LED blinks while searching and stops blinking once a fix is acquired.
