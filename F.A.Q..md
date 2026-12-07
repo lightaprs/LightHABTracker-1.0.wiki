@@ -9,7 +9,16 @@ LightHABTracker is a small, lightweight, open source dual-band APRS tracker desi
 Weather balloons, model rockets, RC aircraft, and just about anything else that flies. It is optimized for full-size High Altitude Balloon (HAB) flights and is **not intended for pico balloons** — it is too heavy for them. It can also be used as a general-purpose APRS tracker.
 
 ### Do I need an amateur (ham) radio license?
-Yes. LightHABTracker uses the amateur 2 meter (VHF) band for AFSK APRS, which requires an amateur radio license to operate. The 70 cm / 433 MHz (UHF) band used for LoRa may also require a license if it is not an ISM band in your country. **Always check your local regulations before flying.**
+Yes. LightHABTracker uses the amateur 2 meter (VHF) band for AFSK APRS, which requires an amateur radio license to operate. For the LoRa radio it depends on which hardware variant you have:
+
+- **433 MHz variant** (E22-400M22S / SX1268): 70 cm is an amateur band. A license may also be required for LoRa if 433 MHz is not an ISM band in your country.
+- **868/915/923 MHz variant** (E22-900M22S / SX1262): these are license-free SRD / ISM bands in most countries, but they come with **power and duty-cycle limits that apply regardless of license**. For example, in Europe 869.400–869.650 MHz allows max 500 mW ERP and 10 % duty cycle, while 868.000–868.600 MHz allows only 25 mW ERP and 1 % — and 868 MHz is **not** an amateur band there, so a ham license does not raise those limits. In the US, 902–928 MHz is both an ISM band and the 33 cm amateur band, so a licensed operator may run more power under Part 97.
+
+Either way you still need the license for the VHF side, and you must put a valid callsign in every packet. **Always check your local regulations before flying.**
+
+### Which LoRa frequency should I use on the 868/915/923 MHz variant?
+There is no single worldwide LoRa APRS channel in this band like 433.775 MHz. The `hab-tracking-lora-afsk-aprs_868_915_923` sketch defaults to **915.000 MHz**, the "US" LoRa APRS channel used by the [CA2RXU LoRa APRS tracker / iGate firmware](https://github.com/richonguzman/LoRa_APRS_iGate), with the same SF12 / 125 kHz / CR 4:5 settings as 433.775 MHz. In Europe use **869.525 MHz** (869.400–869.650 MHz sub-band, 500 mW ERP / 10 % duty cycle); in Asia / Oceania **923.000 MHz** is a common choice (920–925 MHz in many countries). Whatever you pick, your own LoRa receiver or iGate must listen on the same frequency with the same settings.
+
 
 ### Is it open source?
 Yes. Both the hardware concept and the firmware are open source, so you can customize the sketch and add your own sensors.
